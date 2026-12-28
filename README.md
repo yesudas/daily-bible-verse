@@ -1,7 +1,9 @@
 # Daily Bible Verse
 
+**[▶ Live demo](https://yesudas.github.io/daily-bible-verse/)**
+
 A static, mobile friendly web app to read the Bible and share verses in Tamil, English, Hindi,
-Malayalam, Telugu and Kannada. No server code and no build step: the whole app is the `docs/` folder.
+Malayalam, Telugu and Kannada. No server code and no build step: the app is served from the repository root.
 
 ## Features
 
@@ -29,13 +31,13 @@ Malayalam, Telugu and Kannada. No server code and no build step: the whole app i
 
 The Bible texts are **not** covered by this repository's license. NIV (Biblica) and The Message
 (NavPress) are copyrighted, and so are some of the others (see *About these Bibles* in the app, or
-`docs/data/<ABBR>/info.json`). Get permission from the owners before publishing them publicly, or
+`data/<ABBR>/info.json`). Get permission from the owners before publishing them publicly, or
 remove the folders you may not publish (see below).
 
 ## Run locally
 
 ```bash
-python3 -m http.server 8000 --directory docs
+python3 -m http.server 8000
 ```
 
 Open <http://localhost:8000>. Opening `index.html` as a file does not work, because browsers block
@@ -43,7 +45,7 @@ loading the Bible files that way.
 
 ## Publish on GitHub Pages
 
-Push to GitHub, then in the repository: **Settings → Pages → Deploy from a branch → `main` / `/docs`**.
+Push to GitHub, then in the repository: **Settings → Pages → Deploy from a branch → `main` / `/ (root)`**.
 
 ## Add, update or remove a Bible
 
@@ -54,7 +56,7 @@ Add or update from a JSON export of
 python3 tools/add_bible.py /path/to/Output/<ABBR>/Bible/JSON
 ```
 
-To remove one, delete `docs/data/<ABBR>/` and its entry in `docs/data/bibles.json`. A new language
+To remove one, delete `data/<ABBR>/` and its entry in `data/bibles.json`. A new language
 also needs a line in `LANGUAGES` in `tools/add_bible.py`.
 
 ## Privacy

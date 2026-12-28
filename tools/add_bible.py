@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Copy Bibles (JSON export of bible-converter-python) into docs/data.
+"""Copy Bibles (JSON export of bible-converter-python) into data.
 
     python3 tools/add_bible.py /path/to/Output/NIV2011/Bible/JSON [more folders ...]
 
-Each folder holds <ABBR>-information.json and <ABBR>/<n-Book>/<chapter>.json. In docs/data a Bible
+Each folder holds <ABBR>-information.json and <ABBR>/<n-Book>/<chapter>.json. In data a Bible
 becomes one folder with info.json and one compact file per book (1.json ... 66.json), and
-docs/data/bibles.json lists every Bible. Run again with the same folder to update a Bible.
+data/bibles.json lists every Bible. Run again with the same folder to update a Bible.
 """
 
 import json
@@ -13,7 +13,7 @@ import shutil
 import sys
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parent.parent / "docs" / "data"
+DATA = Path(__file__).resolve().parent.parent / "data"
 
 # languageCode -> (English name, own name). Add a line here to support another language.
 LANGUAGES = {

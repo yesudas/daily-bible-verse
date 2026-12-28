@@ -1,7 +1,7 @@
 /* Offline use. The app files are cached on install, Bible files when first read (or all at once from
    the menu). Cached files are served at once and refreshed in the background.
    Raise VERSION when the app files change. The cache "dbv-user" (uploaded logo) is never removed. */
-var VERSION = 2;
+var VERSION = 3;
 var SHELL_CACHE = 'dbv-shell-' + VERSION;
 var DATA_CACHE = 'dbv-data';
 var SHELL = ['./', 'index.html', 'manifest.webmanifest', 'css/app.css',

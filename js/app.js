@@ -108,6 +108,12 @@ async function downloadOffline() {
   sheet('Download for offline use', `<p id="dlmsg">Starting…</p><progress id="dlbar" value="0" max="1"></progress><div class="opts">${button('cancel', 'Cancel')}</div>`,
     (act) => { if (act === 'cancel') { cancelled = true; closeSheet(); } });
   const box = byId('dialog');
+  // Nothing is left to cancel once the download has ended.
+  const ended = (message, label) => {
+    if (!box.isConnected) return;
+    byId('dlmsg').textContent = message;
+    box.querySelector('[data-act="cancel"]').textContent = label;
+  };
   try {
     for (const v of versions) {
       const info = await loadInfo(v.abbr);
@@ -120,9 +126,9 @@ async function downloadOffline() {
       byId('dlbar').value = i + 1;
       byId('dlmsg').textContent = `${i + 1} of ${urls.length} files`;
     }
-    if (!cancelled && box.isConnected) byId('dlmsg').textContent = `Done. ${versions.map((v) => v.abbr).join(', ')} work offline now.`;
+    if (!cancelled) ended(`Done. ${versions.map((v) => v.abbr).join(', ')} work offline now.`, 'Done');
   } catch {
-    if (box.isConnected) byId('dlmsg').textContent = 'The download stopped. Check the connection and try again.';
+    ended('The download stopped. Check the connection and try again.', 'Close');
   }
 }
 
